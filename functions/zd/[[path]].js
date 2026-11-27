@@ -20,6 +20,8 @@ export async function onRequest({ request, env }) {
   if (request.method !== 'GET' && request.method !== 'HEAD') init.body = request.body;
   const res = await fetch(target, init);
   const out = new Response(res.body, res);
+  // The app is a JS shell with almost no text; keep it out of search results (SEO audit, Nov 2026).
+  out.headers.set('X-Robots-Tag', 'noindex');
   const loc = res.headers.get('location');
   if (loc && loc.startsWith(APP)) out.headers.set('location', '/zd' + (loc.slice(APP.length) || '/'));
   return out;

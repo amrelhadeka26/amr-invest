@@ -3,13 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>حاسبة ZD · حاسبة الاستثمار في مصر: الشهادات والبورصة والدهب والأسهم الأمريكية | عمرو الحادقة</title>
+<title>حاسبة الاستثمار في مصر: الشهادات والدهب والبورصة | ZD</title>
 <link rel="canonical" href="https://invest.amrelhadeka.com/ar/calculator/">
 <link rel="alternate" hreflang="en" href="https://invest.amrelhadeka.com/calculator/">
 <link rel="alternate" hreflang="ar" href="https://invest.amrelhadeka.com/ar/calculator/">
 <link rel="alternate" hreflang="x-default" href="https://invest.amrelhadeka.com/calculator/">
 <meta property="og:title" content="حاسبة ZD · ست طرق في مصر تكبّر بيها فلوسك، جنب بعض">
 <meta property="og:image" content="https://invest.amrelhadeka.com/assets/og.jpg?v=2">
+<meta property="og:site_name" content="عمرو الحادقة · استثمار">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="عمرو الحادقة: الاستثمار للمبتدئين في مصر">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://invest.amrelhadeka.com/ar/calculator/">
 <meta property="og:locale" content="ar_EG">
@@ -467,7 +472,7 @@ h1, .pf h2 { line-height: 1.3; }
 <div class="hwrap">
 <a class="logo" href="/ar/" aria-label="الصفحة الرئيسية"><img src="/assets/logo.png" alt="عمرو الحادقة" width="240" height="218"></a>
 <nav class="nav" aria-label="القائمة">
-<a href="/ar/#learn">اتعلّم</a>
+<a href="/ar/learn/">اتعلّم</a>
 <a href="/ar/calculator/" aria-current="page">الحاسبة</a>
 <a href="/ar/#about">عنّي</a>
 <a class="btn btn-zd" data-zd-entry="menu" data-zd-href="root" hidden href="https://invest.amrelhadeka.com/zd/">اسأل&nbsp;<span lang="en">ZD AI</span></a>
@@ -584,7 +589,7 @@ h1, .pf h2 { line-height: 1.3; }
       <button type="button" id="reset" class="quick" style="all:unset;cursor:pointer;font-size:14px;border:1px solid currentColor;border-radius:999px;padding:8px 16px;align-self:flex-end">ابدأ من الأول</button>
     </form>
 
-    <section class="results" id="tab-compare" aria-live="polite">
+    <section class="results" id="tab-compare" role="tabpanel" aria-labelledby="t-compare" aria-live="polite">
       <div class="hero">
         <span class="eyebrow" id="hEyebrow">بعد 5 سنين</span>
         <div class="hero-big" id="bestVal">—</div>
@@ -628,7 +633,7 @@ h1, .pf h2 { line-height: 1.3; }
       </div>
       </details>
     </section>
-  <section class="results analyze" id="tab-analyze" aria-live="polite" hidden>
+  <section class="results analyze" id="tab-analyze" role="tabpanel" aria-labelledby="t-analyze" aria-live="polite" hidden>
       <div class="tm">
         <span class="eyebrow" id="aHead">بفلوس النهارده</span>
         <h3 class="tm-h">كل واحد ممكن يقع قد إيه؟</h3>
@@ -647,7 +652,7 @@ h1, .pf h2 { line-height: 1.3; }
       </details>
       <div class="book-box"><div><b>عايز نتكلم في أرقامك سوا؟</b><p>جلسة ساعة معايا أونلاين. نبدأ منين، بكلام بسيط.</p></div><a class="book-btn" href="/ar/#book" data-book="calculator">احجز جلسة</a></div>
     </section>
-  <section class="results goal" id="tab-goal" aria-live="polite" hidden>
+  <section class="results goal" id="tab-goal" role="tabpanel" aria-labelledby="t-goal" aria-live="polite" hidden>
       <div class="hero">
         <span class="eyebrow" id="gEyebrow">هدفك</span>
         <div class="hero-big" id="gMonthly">—</div>
@@ -675,7 +680,7 @@ h1, .pf h2 { line-height: 1.3; }
       </details>
       <div class="book-box"><div><b>عايز نتكلم في أرقامك سوا؟</b><p>جلسة ساعة معايا أونلاين. نبدأ منين، بكلام بسيط.</p></div><a class="book-btn" href="/ar/#book" data-book="calculator">احجز جلسة</a></div>
     </section>
-  <section class="pf" id="tab-portfolio" aria-labelledby="pf-title" hidden>
+  <section class="pf" id="tab-portfolio" role="tabpanel" aria-labelledby="t-portfolio" hidden>
     <p class="eyebrow blue">ابني محفظتك</p>
     <h2 id="pf-title">وزّع فلوسك.</h2>
     <p class="sub">قسّم مبالغك على الست اختيارات. حرّك شريط واحد والباقي هيتظبط لوحده، عشان المجموع يفضل دايمًا 100%.</p>
