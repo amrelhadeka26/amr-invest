@@ -144,6 +144,17 @@ details.sect summary::after { content: "+"; } details.sect[open] summary::after 
 .tm-top > b { padding-inline-start: 4px; }
 .tm-list.end .tm-top { padding-inline-end: 10px; }
 .tm-list.end::before { inset-inline-start: auto; inset-inline-end: 0; margin-inline-start: 0; }
+.oc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 340px) { .oc-grid { grid-template-columns: 1fr; } }
+.oc { border: 1.5px solid rgba(29,29,31,.14); border-radius: 14px; padding: 10px 12px; min-width: 0; }
+.oc.wide { grid-column: 1 / -1; border-color: var(--ink); }
+.oc-n { font-size: 14px; font-weight: 700; line-height: 1.25; margin-bottom: 6px; }
+.oc-r { margin-top: 6px; line-height: 1.25; }
+.oc-r > span { display: block; font-size: 12px; opacity: .7; }
+.oc-r b { display: block; font-size: 15px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.oc-r b.gain { color: var(--gain); } .oc-r b.loss { color: var(--loss); }
+.oc-m { height: 6px; border-radius: 3px; background: rgba(29,29,31,.08); margin-top: 5px; overflow: hidden; }
+.oc-m i { display: block; height: 100%; border-radius: 3px; background: var(--ink); }
 .tm-bar.loss { inset-inline-end: 0; background: var(--paper); border: 2px solid var(--ink); }
 .tm-note { margin: 6px 0 0; font-size: 12.5px; line-height: 1.45; }
 .tm-hero-n { font-size: clamp(36px, 9vw, 48px); font-weight: 700; letter-spacing: -.03em; line-height: 1.05; margin-top: 6px; }
@@ -589,8 +600,7 @@ h1, .pf h2 { line-height: 1.3; }
         <span class="eyebrow">بفلوس النهارده</span>
         <h3 class="tm-h">هيغلب التضخم ولا لأ؟</h3>
         <p class="tm-p" id="tmIntro">—</p>
-        <div class="tm-ends" aria-hidden="true"><span>› ورا</span><span>قدّام ‹</span></div>
-        <div class="tm-list" id="tmList"></div>
+        <div class="oc-grid" id="tmList"></div>
         <p class="small" style="margin:12px 0 0"><b class="gain">الأخضر ▲</b>: بيغلب التضخم. <b class="loss">الأحمر ▼</b>: بيتأخر عنه. نفس الترتيب كل مرة، من غير ترتيب للأحسن.</p>
       </div>
       <a class="zd-line" id="askZdLine" data-zd-entry="underchart" hidden href="https://invest.amrelhadeka.com/zd/"><span>عايز تفهم ده على فلوسك إنت؟</span><b>اسأل&nbsp;<span lang="en">ZD AI</span> ←</b></a>
@@ -623,8 +633,7 @@ h1, .pf h2 { line-height: 1.3; }
         <span class="eyebrow" id="aHead">بفلوس النهارده</span>
         <h3 class="tm-h">كل واحد ممكن يقع قد إيه؟</h3>
         <p class="tm-p" id="aSub">—</p>
-        <div class="tm-ends" aria-hidden="true"><span>وقعة أكبر ›</span><span>مفيش وقعة</span></div>
-        <div class="tm-list end" id="aList"></div>
+        <div class="oc-grid" id="aList"></div>
         <p class="small" style="margin:12px 0 0">أي اختيار ممكن تيجيله سنة وحشة. المهم تقدر تستنى لحد ما تعدّي. نفس الترتيب كل مرة، من غير ترتيب للأحسن.</p>
       </div>
       <details class="tm-more"><summary>شوف كل واحد بيتصرّف إزاي</summary>
@@ -653,8 +662,7 @@ h1, .pf h2 { line-height: 1.3; }
         <span class="eyebrow">كل شهر</span>
         <h3 class="tm-h">أقل قد إيه من إنك تحوّشها في البيت؟</h3>
         <p class="tm-p" id="gIntro">—</p>
-        <div class="tm-ends" aria-hidden="true"><span>› محتاج أكتر</span><span>محتاج أقل ‹</span></div>
-        <div class="tm-list" id="gList"></div>
+        <div class="oc-grid" id="gList"></div>
         <p class="small" style="margin:12px 0 0"><b class="gain">الأخضر ▲</b>: محتاج أقل كل شهر. <b class="loss">الأحمر ▼</b>: محتاج أكتر. نفس الترتيب كل مرة، من غير ترتيب للأحسن.</p>
       </div>
       <details class="tm-more"><summary>شوف المبالغ الشهرية</summary>
@@ -689,8 +697,7 @@ h1, .pf h2 { line-height: 1.3; }
           <span class="eyebrow">بفلوس النهارده</span>
           <h3 class="tm-h">توزيعتك هتغلب التضخم؟</h3>
           <p class="tm-p" id="pfTxt">—</p>
-          <div class="tm-ends" aria-hidden="true"><span>› ورا</span><span>قدّام ‹</span></div>
-          <div class="tm-list" id="pfRows"></div>
+          <div class="oc-grid" id="pfRows"></div>
           <p class="small" style="margin:12px 0 0"><b class="gain">الأخضر ▲</b>: بيغلب التضخم. <b class="loss">الأحمر ▼</b>: بيتأخر عنه. كل جزء متقارن بإنه يلحق الأسعار على نصيبه. نفس الترتيب كل مرة، من غير ترتيب للأحسن.</p>
         </div>
         <details class="tm-more"><summary>شوف المبالغ</summary>
@@ -857,17 +864,25 @@ h1, .pf h2 { line-height: 1.3; }
     return '<div class="tm-row"><div class="tm-top"><span>' + name + '</span><b class="' + tone + '"><bdi>' + arrow + label + '</bdi>' + (mode !== 'infl' ? '' : '<span class="sr"> ' + (up ? 'بيغلب التضخم' : 'بيتأخر عن التضخم') + '</span>') + '</b></div>' +
       '<div class="tm-track" aria-hidden="true">' + (x === 0 && mode === 'end' ? '' : '<div class="tm-bar ' + cls + '" style="width:' + w.toFixed(2) + '%"></div>') + '</div></div>';
   }
+  // Option B cards (approved 29 Nov 2026): one card per option, short meters, fixed order, never ranked.
+  function ocCard(name, rows, wide) {
+    return '<div class="oc' + (wide ? ' wide' : '') + '"><div class="oc-n">' + name + '</div>' + rows.map(r =>
+      '<div class="oc-r"><span>' + r.l + '</span><b class="' + (r.tone || '') + '"><bdi>' + r.v + '</bdi>' + (r.sr ? '<span class="sr"> ' + r.sr + '</span>' : '') + '</b></div>' +
+      (r.m != null ? '<div class="oc-m" aria-hidden="true"><i style="width:' + Math.max(0, Math.min(100, r.m)).toFixed(1) + '%"></i></div>' : '')).join('') + '</div>';
+  }
   // Today's-money views (designs A + D): fixed order, never ranked.
   const TM_ORDER = ['cd', 'egx', 'gold', 're', 'us', 'cash'];
   function renderToday(opts, K, v, deflate) {
     const rows = TM_ORDER.map(k => opts.find(o => o.key === k)).filter(Boolean);
     const sgn = sgnTxt;
     const maxAbs = Math.max(1, ...rows.map(o => Math.abs(o.beyond)));
-    $('tmIntro').innerHTML = 'الخط اللي في النص هو اللي محتاجه بس عشان تلحق زيادة الأسعار: <b><bdi>' + money(K.final / deflate, 0) + '</bdi></b> بفلوس النهارده. ناحية الشمال: قدّام. ناحية اليمين: ورا.';
+    $('tmIntro').innerHTML = 'عشان تلحق زيادة الأسعار محتاج <b><bdi>' + money(K.final / deflate, 0) + '</bdi></b> بفلوس النهارده. كل كارت بيوريك كل اختيار هيبقى قدّام المبلغ ده (▲) ولا وراه (▼)، وأوحش سنة اتسجّلت ليه.';
     $('tmList').innerHTML = rows.map(o => {
-      const up = o.beyond >= 0, w = Math.max(1.5, Math.abs(o.beyond) / maxAbs * 50);
-      return '<div class="tm-row"><div class="tm-top"><span>' + o.name + '</span><b class="' + (up ? 'gain' : 'loss') + '"><bdi>' + (up ? '▲ ' : '▼ ') + sgn(o.beyond) + '</bdi><span class="sr"> ' + (up ? 'بيغلب التضخم' : 'بيتأخر عن التضخم') + '</span></b></div>' +
-        '<div class="tm-track" aria-hidden="true"><div class="tm-bar ' + (up ? 'up' : 'down') + '" style="width:' + w.toFixed(2) + '%"></div></div></div>';
+      const up = o.beyond >= 0, wk = Math.abs(Math.min(0, PF_WORST[o.key] || 0)), fall = o.key === 'cash' || wk > 0;
+      return ocCard(o.name, [
+        { l: 'قصاد التضخم', v: (up ? '▲ ' : '▼ ') + sgn(o.beyond), tone: up ? 'gain' : 'loss', sr: up ? 'بيغلب التضخم' : 'بيتأخر عن التضخم' },
+        { l: 'أوحش سنة', v: o.key === 'cash' ? 'كل سنة' : wk > 0 ? '<bdi dir="ltr">−' + wk + '%</bdi>' : 'مفيش وقعة', tone: fall ? 'loss' : 'gain', m: o.key === 'cash' ? null : wk }
+      ]);
     }).join('');
     const thenTxt = 'بعد ' + v.years + (v.years === 1 ? ' سنة' : ' سنين');
     $('tmThen').textContent = thenTxt + (usdMode() ? '' : ' (جنيه)');
@@ -895,9 +910,12 @@ h1, .pf h2 { line-height: 1.3; }
     const loss = o => o.real * Math.abs(Math.min(0, PF_WORST[o.key])) / 100;
     const maxL = Math.max(1, ...rows.map(loss));
     $('aList').innerHTML = rows.map(o => {
-      const l = loss(o), lbl = o.key === 'cash' ? 'بيخسر قيمته كل سنة' : l > 0 ? sgnTxt(-l) + ' <bdi dir="ltr">(−' + Math.abs(PF_WORST[o.key]) + '%)</bdi>' : 'مفيش وقعة';
-      const fall = o.key === 'cash' || l > 0;
-      return tmRow(o.name, l > 0 ? -l : 0, maxL, lbl, 'end', fall ? 'loss' : 'gain', fall ? '▼ ' : '');
+      const l = loss(o), wk = Math.abs(Math.min(0, PF_WORST[o.key] || 0)), fall = o.key === 'cash' || l > 0, up = o.beyond >= 0;
+      const lbl = o.key === 'cash' ? 'كل سنة' : l > 0 ? sgnTxt(-l) + ' <bdi dir="ltr">(−' + wk + '%)</bdi>' : 'مفيش وقعة';
+      return ocCard(o.name, [
+        { l: 'أوحش سنة', v: (fall ? '▼ ' : '') + lbl, tone: fall ? 'loss' : 'gain', m: o.key === 'cash' ? null : l / maxL * 100 },
+        { l: 'قصاد التضخم', v: (up ? '▲ ' : '▼ ') + sgnTxt(o.beyond), tone: up ? 'gain' : 'loss' }
+      ]);
     }).join('');
     $('aBody').innerHTML = rows.map(o => '<tr><td>' + o.name + '</td><td>' + RISK[o.key].label + '</td><td><bdi>' + WORST[o.key] + '</bdi></td></tr>').join('');
     $('aRisks').innerHTML = '<ul class="tm-note" style="padding-inline-start:18px">' + rows.map(o => '<li><b>' + o.name + ':</b> ' + RISK[o.key].risk + '</li>').join('') + '</ul>';
@@ -926,12 +944,15 @@ h1, .pf h2 { line-height: 1.3; }
     $('gMonthly').textContent = money(G, 0);
     $('gWith').textContent = 'بفلوس النهارده، يعني حوالي ' + money(target, yrs) + ' بعد ' + yTxt + ' لو الأسعار زادت ' + (Math.round(v.infl * 10) / 10) + '٪ في السنة. تقدر تغيّر الرقم ده من «عدّل الافتراضات».';
     $('gNote').textContent = 'لو حوّشتها في البيت هتحتاج ' + (usdMode() ? '$' + fmt(cash.need) : fmt(cash.need) + ' جنيه') + ' في الشهر. ده حساب بس، مش نصيحة.';
-    $('gIntro').textContent = 'الخط اللي في النص هو إنك تحوّشها ' + cash.o.name + ': ' + (usdMode() ? '$' + fmt(cash.need) : fmt(cash.need) + ' جنيه') + ' في الشهر. ناحية الشمال: محتاج أقل كل شهر. ناحية اليمين: محتاج أكتر.';
+    $('gIntro').textContent = 'لو حوّشتها في البيت هتحتاج ' + (usdMode() ? '$' + fmt(cash.need) : fmt(cash.need) + ' جنيه') + ' في الشهر. كل كارت بيوريك كل اختيار محتاج أقل (▲) ولا أكتر (▼) كل شهر.';
     const diffs = rows.map(r => cash.need - r.need);
     const maxD = Math.max(1, ...diffs.map(Math.abs));
     $('gList').innerHTML = rows.filter(r => r.o.key !== 'cash').map(r => {
       const d = cash.need - r.need;
-      return tmRow(r.o.name, d, maxD, amt(Math.abs(d)) + (d >= 0 ? ' أقل في الشهر' : ' أكتر في الشهر'), 'center');
+      return ocCard(r.o.name, [
+        { l: 'قصاد التحويش في البيت', v: (d >= 0 ? '▲ ' : '▼ ') + amt(Math.abs(d)) + (d >= 0 ? ' أقل' : ' أكتر'), tone: d >= 0 ? 'gain' : 'loss', m: Math.abs(d) / maxD * 100 },
+        { l: 'محتاج', v: r.done ? 'متغطّي' : amt(r.need) + ' في الشهر' }
+      ]);
     }).join('');
     $('gBody').innerHTML = rows.map(r => '<tr><td>' + r.o.name + '</td><td class="tdy"><bdi>' + (r.done ? 'متغطّي' : amt(r.need) + ' في الشهر') + '</bdi></td></tr>').join('');
   }
@@ -1019,11 +1040,13 @@ h1, .pf h2 { line-height: 1.3; }
     });
     const beyond = (total - K.final) / deflate, beats = total >= K.final;
     const yTxt = v.years + (v.years === 1 ? ' سنة' : ' سنين');
-    $('pfTxt').textContent = 'توزيعتك: ' + money(total / deflate, 0) + ' بفلوس النهارده، ' + (beats ? 'قدّام' : 'ورا') + ' زيادة الأسعار بـ' + money(Math.abs(beyond), 0) + '. الخط اللي في النص هو إنك تلحق الأسعار.';
-    const items = TM_ORDER.map(k => parts.find(p => p.k === k)).filter(Boolean).map(p => ({ name: PF_NAMES[p.k] + ' · ' + Math.round(p.w * 100) + '%', value: p.value, b: (p.value - K.final * p.w) / deflate }));
+    $('pfTxt').textContent = 'توزيعتك: ' + money(total / deflate, 0) + ' بفلوس النهارده، ' + (beats ? 'قدّام' : 'ورا') + ' زيادة الأسعار بـ' + money(Math.abs(beyond), 0) + '.';
+    const items = TM_ORDER.map(k => parts.find(p => p.k === k)).filter(Boolean).map(p => ({ name: PF_NAMES[p.k] + ' · ' + Math.round(p.w * 100) + '%', value: p.value, w: p.w, b: (p.value - K.final * p.w) / deflate }));
     const all = [{ name: 'التوزيعة كلها', value: total, b: beyond }].concat(items);
     const maxB = Math.max(1, ...all.map(x => Math.abs(x.b)));
-    $('pfRows').innerHTML = all.map(x => tmRow(x.name, x.b, maxB, sgnTxt(x.b), 'infl')).join('');
+    $('pfRows').innerHTML = all.map((x, n) => ocCard(n === 0 ? x.name : x.name.replace(/ · \d+%$/, ''), [
+      { l: 'قصاد التضخم', v: (x.b >= 0 ? '▲ ' : '▼ ') + sgnTxt(x.b), tone: x.b >= 0 ? 'gain' : 'loss', sr: x.b >= 0 ? 'بيغلب التضخم' : 'بيتأخر عن التضخم' }
+    ].concat(n === 0 ? [] : [{ l: 'النصيب', v: '<bdi dir="ltr">' + Math.round(x.w * 100) + '%</bdi>', m: x.w * 100 }]), n === 0)).join('');
     $('pfThen').textContent = 'بعد ' + yTxt;
     $('pfBody').innerHTML = all.map(x => '<tr><td>' + x.name + '</td><td><bdi>' + moneyC(x.value, v.years) + '</bdi></td><td class="tdy ' + (x.b >= 0 ? 'gain' : 'loss') + '"><bdi>' + moneyC(x.value / deflate, 0) + '</bdi> <span aria-hidden="true">' + (x.b >= 0 ? '↑' : '↓') + '</span></td></tr>').join('');
     const worst = PF_KEYS.reduce((a, k) => a + pf[k] / 100 * PF_WORST[k], 0);
