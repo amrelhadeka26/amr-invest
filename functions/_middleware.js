@@ -336,6 +336,17 @@ async function statusReport(env){await metricsTable(env);
 async function metricsTable(env){await env.DB.prepare("CREATE TABLE IF NOT EXISTS hq_metrics(source TEXT PRIMARY KEY,data TEXT,fetched_at TEXT,error TEXT)").run()}
 async function getJSON(url,headers){const r=await fetch(url,{headers});const t=await r.text();if(!r.ok)throw Error(r.status+": "+t.slice(0,200));try{return JSON.parse(t)}catch{throw Error("Bad JSON from "+new URL(url).host)}}
 const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
+// Watch quality per post. skip3 = share of viewers gone by second 3 (Instagram reports it as reelsSkipRate;
+// for TikTok it comes from the retention curve, interpolated when only even seconds are given). null = not reported.
+function watchStats(platform,m){
+  const dur=num(m.videoDurationSeconds)||null,avg=m.igReelsAvgWatchTime!=null?num(m.igReelsAvgWatchTime)/1000:null;
+  let skip3=null;
+  if(platform==="instagram"&&num(m.reelsSkipRate)>0)skip3=num(m.reelsSkipRate)/100;
+  const rc=m.retentionCurve||{},ks=Object.keys(rc).map(Number).filter(Number.isFinite).sort((a,b)=>a-b);
+  if(skip3==null&&ks.length>1){const lo=ks.filter(k=>k<=3).pop(),hi=ks.find(k=>k>=3);
+    if(lo!=null&&hi!=null){const v=hi===lo?num(rc[lo]):num(rc[lo])+(num(rc[hi])-num(rc[lo]))*(3-lo)/(hi-lo);skip3=Math.min(1,Math.max(0,1-v))}}
+  return {duration:dur,avgWatch:avg,watched:dur&&avg!=null?Math.min(1,avg/dur):null,skip3,follows:m.follows!=null?num(m.follows):null};
+}
 async function fetchZernio(env,from){
   const H={Authorization:"Bearer "+env.ZERNIO_API_KEY};const B="https://zernio.com/api/v1";
   const fs=await getJSON(B+"/accounts/follower-stats?granularity=daily&fromDate="+from,H);
@@ -343,7 +354,7 @@ async function fetchZernio(env,from){
   const profiles=[...new Set((fs.accounts||[]).map(a=>a.profileId).filter(Boolean))];
   let posts=[],overview=null;
   for(const pid of profiles){try{const an=await getJSON(B+"/analytics?profileId="+encodeURIComponent(pid)+"&fromDate="+from+"&limit=100",H);overview=an.overview||overview;
-    for(const p of an.posts||[]){const m=p.analytics||{};posts.push({id:p._id,platform:p.platform,publishedAt:p.publishedAt,url:p.platformPostUrl||"",text:String(p.content||"").slice(0,140),views:num(m.views),reach:num(m.reach),impressions:num(m.impressions),likes:num(m.likes),comments:num(m.comments),shares:num(m.shares),saves:num(m.saves)})}}catch(e){if(!posts.length)throw e}}
+    for(const p of an.posts||[]){const m=p.analytics||{};posts.push(Object.assign({id:p._id,platform:p.platform,publishedAt:p.publishedAt,url:p.platformPostUrl||"",text:String(p.content||"").slice(0,140),views:num(m.views),reach:num(m.reach),impressions:num(m.impressions),likes:num(m.likes),comments:num(m.comments),shares:num(m.shares),saves:num(m.saves)},watchStats(p.platform,m)))}}catch(e){if(!posts.length)throw e}}
   return {accounts,posts,overview};
 }
 async function fetchBrevo(env){
