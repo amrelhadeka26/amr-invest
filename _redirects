@@ -4,3 +4,7 @@
 /ar/grow/* /ar/calculator/:splat 301
 /ar/zd /zd/#/home?lang=ar 302
 /ar/zd/ /zd/#/home?lang=ar 302
+/radar /radar/2026-12-06/ 302
+/radar/ /radar/2026-12-06/ 302
+/ar/radar /ar/radar/2026-12-06/ 302
+/ar/radar/ /ar/radar/2026-12-06/ 302
