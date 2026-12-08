@@ -1,0 +1,93 @@
+{
+  "day": "2026-12-06",
+  "ar": {
+    "title": "رادار الاستثمار · 29 نوفمبر – 6 ديسمبر 2026 | عمرو الحادقة",
+    "desc": "رادار الفلوس الأسبوعي للمبتدئين في مصر: أذون الخزانة، الدهب، البورصة، الدولار، والتضخم، بأرقام موثقة ومن غير توصيات.",
+    "kicker": "رادار الفلوس الأسبوعي",
+    "range": "29 نوفمبر – 6 ديسمبر",
+    "h1": "الأمان لسه بيكسب أكتر من التضخم.",
+    "h2": "بس الفرق أقل مما الرقم بيقول.",
+    "numbers": "الأسبوع ده بالأرقام",
+    "tbills": {"emoji": "🏦", "label": "أذون الخزانة (سنة)", "value": "26.4%", "sub": "في السنة · قبل الضريبة", "note": "≈ 12.1% بعد التضخم"},
+    "gold": {"emoji": "🪙", "label": "دهب عيار 21 · الجرام", "value": "5,920 ج", "sub": "▲ 1.9% من الأحد للأحد"},
+    "egx": {"emoji": "📈", "label": "البورصة EGX30", "value": "▲ 1.2%", "sub": "قفلت عند 50,910 نقطة"},
+    "usd": {"emoji": "💵", "label": "الدولار في البنك", "value": "53.97 ج", "sub": "الجنيه أقوى بحوالي 1.6%"},
+    "inflation": "التضخم 12.7% (أكتوبر): الحاجة اللي بـ 100 جنيه النهارده هتبقى بحوالي 113 جنيه بعد سنة.",
+    "means_h": "يعني إيه الكلام ده؟",
+    "means": [
+      {"c": "red", "i": "0", "h": "فلوس واقفة بـ 0%:", "t": "بتخسر من قيمتها كل سنة بقد التضخم، حتى لو الرقم في الحساب ثابت."},
+      {"c": "ink", "i": "ج", "h": "الدهب:", "t": "سعره بيمشي مع السعر العالمي ومع الدولار. أسبوع طالع وأسبوع نازل عادي، هو حماية على المدى الطويل مش مكسب سريع."},
+      {"c": "green", "i": "↗", "h": "البورصة:", "t": "حركة أسبوع واحد مابتقولش حاجة عن 10 سنين. الأسهم للفلوس اللي مش هتحتاجها قريب."}
+    ],
+    "option": {
+      "kicker": "اختيار الأسبوع: نفهمه مش نشتريه",
+      "name": "أذون الخزانة", "alt": "T-bills",
+      "what": "بتسلّف الحكومة فلوس، وترجعلك بفايدة بعد 3 لـ 12 شهر.",
+      "meters": [["قبل التضخم", 85, "26.4%"], ["بعد التضخم", 40, "≈ 12.1%"], ["المخاطرة", 20, "قليلة بالجنيه"]],
+      "warn": "العائد بالجنيه. لو الجنيه ضعف قدام الدولار، فلوسك هتجيب دولارات أقل. وفيه ضريبة على العائد، فاسأل قبل ما تبدأ.",
+      "how_h": "بتتعمل إزاي؟",
+      "how": "من البنك، أو من خلال صندوق أسواق نقد في app استثمار مرخّص."
+    },
+    "tip": {
+      "kicker": "📚 معلومة الأسبوع",
+      "h": "الفايدة المركبة = كورة التلج ⛄",
+      "t": "مكسبك بيعمل مكسب. والوقت هو اللي بيشتغل.",
+      "rows": [["النهارده", 38, "100,000 ج", "#8E8E91"], ["بعد 10 سنين", 61, "163,000 ج", "#D9D9DB"], ["بعد 20 سنة", 100, "265,000 ج", "#FFFFFF"]],
+      "note": "مثال: عائد 5% في السنة بعد التضخم، والمكسب بيتعاد استثماره. يعني الأرقام دي بقوة شرا النهارده.",
+      "b1": "جرّب أرقامك ←", "b2": "دروس مجانية ←"
+    },
+    "disclaimer": "محتوى تعليمي، مش نصيحة مالية",
+    "sources_h": "المصادر:",
+    "sources": [
+      ["البنك المركزي، مزاد أذون 364 يوم (26 نوفمبر)", "https://www.cbe.org.eg/en/auctions/egp-t-bills"],
+      ["الإحصاء، تضخم الحضر (أكتوبر)", "https://tradingeconomics.com/egypt/inflation-cpi/news/598833"],
+      ["بنوك 24، الدهب (29 نوفمبر و6 ديسمبر)", "https://www.bnok24.com/2026/12/"],
+      ["Middle East Observer، البورصة والدولار (29 نوفمبر – 3 ديسمبر)", "https://meobserver.news/business-economix/market-updates-finance/2026/12/06/egypt-stocks-recover-egp187bn-as-pound-strengthens-and-foreign-investors-favour-debt/"]
+    ]
+  },
+  "en": {
+    "title": "Investment Radar · 29 Nov – 6 Dec 2026 | Amr El Hadeka",
+    "desc": "A weekly money radar for beginners in Egypt: T-bills, gold, the stock market, the dollar and inflation, with sourced numbers and no recommendations.",
+    "kicker": "Your weekly money radar",
+    "range": "29 Nov – 6 Dec",
+    "h1": "Safe options still beat inflation.",
+    "h2": "But by less than the headline says.",
+    "numbers": "This week in numbers",
+    "tbills": {"emoji": "🏦", "label": "T-bills (1 year)", "value": "26.4%", "sub": "a year · before tax", "note": "≈ 12.1% after inflation"},
+    "gold": {"emoji": "🪙", "label": "Gold 21k · per gram", "value": "5,920 EGP", "sub": "▲ 1.9% Sunday to Sunday"},
+    "egx": {"emoji": "📈", "label": "Egypt stocks EGX30", "value": "▲ 1.2%", "sub": "closed at 50,910 points"},
+    "usd": {"emoji": "💵", "label": "Dollar at the bank", "value": "53.97 EGP", "sub": "pound about 1.6% stronger"},
+    "inflation": "Inflation 12.7% (October): something that costs 100 pounds today will cost about 113 a year from now.",
+    "means_h": "What does this mean?",
+    "means": [
+      {"c": "red", "i": "0", "h": "Money sitting at 0%:", "t": "loses value every year at the rate of inflation, even if the number in your account stays the same."},
+      {"c": "ink", "i": "G", "h": "Gold:", "t": "its price here follows the world price and the dollar. Up one week and down the next is normal. It protects over the long run; it isn't quick profit."},
+      {"c": "green", "i": "↗", "h": "Stocks:", "t": "one week tells you nothing about 10 years. Stocks are for money you won't need soon."}
+    ],
+    "option": {
+      "kicker": "Option of the week: understand it, don't buy it",
+      "name": "T-bills", "alt": "أذون الخزانة",
+      "what": "You lend money to the government and get it back with interest after 3 to 12 months.",
+      "meters": [["Before inflation", 85, "26.4%"], ["After inflation", 40, "≈ 12.1%"], ["Risk", 20, "Low in pounds"]],
+      "warn": "Returns are in pounds. If the pound weakens against the dollar, your money buys fewer dollars. Returns are also taxed, so ask before you start.",
+      "how_h": "How?",
+      "how": "Through your bank, or a money-market fund in a licensed investing app."
+    },
+    "tip": {
+      "kicker": "📚 Tip of the week",
+      "h": "Compounding = a snowball ⛄",
+      "t": "Your returns earn returns. Time does the work.",
+      "rows": [["Today", 38, "100,000 EGP", "#8E8E91"], ["After 10 years", 61, "163,000 EGP", "#D9D9DB"], ["After 20 years", 100, "265,000 EGP", "#FFFFFF"]],
+      "note": "Example: 5% a year after inflation, with gains reinvested. So these numbers are in today's buying power.",
+      "b1": "Try your numbers →", "b2": "Free lessons →"
+    },
+    "disclaimer": "Educational content, not financial advice",
+    "sources_h": "Sources:",
+    "sources": [
+      ["Central Bank of Egypt, 364-day T-bill auction (26 Nov)", "https://www.cbe.org.eg/en/auctions/egp-t-bills"],
+      ["CAPMAS, urban inflation (October)", "https://tradingeconomics.com/egypt/inflation-cpi/news/598833"],
+      ["Bnok24, gold (29 Nov and 6 Dec)", "https://www.bnok24.com/2026/12/"],
+      ["Middle East Observer, stocks and dollar (29 Nov – 3 Dec)", "https://meobserver.news/business-economix/market-updates-finance/2026/12/06/egypt-stocks-recover-egp187bn-as-pound-strengthens-and-foreign-investors-favour-debt/"]
+    ]
+  }
+}
