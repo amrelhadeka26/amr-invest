@@ -660,6 +660,11 @@ async function miOpps(env,dayQ){const days=((await env.DB.prepare("SELECT DISTIN
  const c=await env.DB.prepare("SELECT (SELECT COUNT(*) FROM mi_videos) videos,(SELECT COUNT(*) FROM mi_creators) creators,(SELECT COUNT(*) FROM mi_comments) comments,(SELECT COUNT(*) FROM mi_terms WHERE active=1) terms,(SELECT COUNT(*) FROM mi_snapshots) snapshots").first();
  return {day:d,days,items,counts:c||{}}}
 function safeJSON(s,f){try{return s?JSON.parse(s):f}catch{return f}}
+// Daily Investment Radar (written by a Claude scheduled task; pushed by amr-engine at 13:10 Cairo).
+async function radarGet(env,dayQ){const days=((await env.DB.prepare("SELECT day FROM radar_reports ORDER BY day DESC LIMIT 30").all().catch(()=>({results:[]}))).results||[]).map(x=>x.day);
+ const d=DD.test(dayQ||"")?dayQ:(days[0]||null);
+ const r=d?await env.DB.prepare("SELECT day,created_at,headline,body_md,items,sources,status,emailed_at,pushed_at FROM radar_reports WHERE day=?").bind(d).first():null;
+ return {day:d,days,report:r?{...r,items:safeJSON(r.items,[]),sources:safeJSON(r.sources,[])}:null}}
 async function miOppUpdate(env,user,b){const id=String(b.id||"");if(!id||id.length>120)throw Object.assign(Error("Invalid opportunity"),{status:400});
  const sets=[],vals=[];if("rating" in b){const r=b.rating===null?null:parseInt(b.rating);if(r!==null&&!(r>=1&&r<=5))throw Object.assign(Error("Rating must be 1 to 5"),{status:400});sets.push("rating=?");vals.push(r)}
  if("status" in b){if(!OPP_STATUS.includes(b.status))throw Object.assign(Error("Invalid status"),{status:400});sets.push("status=?");vals.push(b.status)}
@@ -897,6 +902,7 @@ async function api(path,req,env,user){
   if(path==="/hq/api/cal-status"&&m==="GET"){const row=await calendarRow(env);return json({connected:!!row,canConnect:user.email===CALENDAR_MANAGER})}
   if(path==="/hq/api/mi/opps"&&m==="GET")return json(await miOpps(env,new URL(req.url).searchParams.get("day")));
   if(path==="/hq/api/mi/opps"&&m==="POST")return json(await miOppUpdate(env,user,await readBody(req,2000)));
+  if(path==="/hq/api/radar"&&m==="GET")return json(await radarGet(env,new URL(req.url).searchParams.get("day")));
   if(path==="/hq/api/ops"&&m==="GET")return json(await opsReport(env));
   if(path==="/hq/api/ops/map"&&m==="GET")return json(await bizMap(env));
   if(path==="/hq/api/ops/run"&&m==="POST"){const j=await opsRun(env);await audit(env,user.email,"ops","run","started manual run");return json(j)}
