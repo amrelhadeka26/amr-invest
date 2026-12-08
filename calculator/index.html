@@ -4,13 +4,19 @@
 <meta charset="utf-8">
 <script>try{if(localStorage.getItem('lang')==='ar')location.replace('/ar'+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ZD Calculator · Investment Calculator for Egypt: Certificates, EGX30, Gold, US Stocks | Amr El Hadeka</title>
+<title>Investment Calculator Egypt: Certificates, Gold, EGX30 | ZD</title>
 <link rel="canonical" href="https://invest.amrelhadeka.com/calculator/">
 <link rel="alternate" hreflang="en" href="https://invest.amrelhadeka.com/calculator/">
 <link rel="alternate" hreflang="ar" href="https://invest.amrelhadeka.com/ar/calculator/">
 <link rel="alternate" hreflang="x-default" href="https://invest.amrelhadeka.com/calculator/">
 <meta property="og:title" content="ZD Calculator · Egypt's six ways to grow your money, side by side">
 <meta property="og:image" content="https://invest.amrelhadeka.com/assets/og.jpg?v=2">
+<meta property="og:site_name" content="Amr El Hadeka · Invest">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Amr El Hadeka: investing for beginners in Egypt">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://invest.amrelhadeka.com/calculator/">
 <meta property="og:description" content="Compare a bank certificate, EGX30, US stocks, gold, property and cash in Egyptian pounds and after inflation, and build your own portfolio.">
@@ -438,7 +444,7 @@ details.assume.adv { margin-top: 20px; border-top-color: var(--blue); }
 <div class="hwrap">
 <a class="logo" href="/" aria-label="Amr El Hadeka, home"><img src="/assets/logo.png" alt="Amr El Hadeka" width="240" height="218"></a>
 <nav class="nav" aria-label="Main">
-<a href="/#learn">Learn</a>
+<a href="/learn/">Learn</a>
 <a href="/calculator/" aria-current="page">Calculator</a>
 <a href="/#about">About</a>
 <a class="btn btn-zd" data-zd-entry="menu" data-zd-href="root" hidden href="https://invest.amrelhadeka.com/zd/">Ask ZD AI</a>
@@ -555,7 +561,7 @@ details.assume.adv { margin-top: 20px; border-top-color: var(--blue); }
       <button type="button" id="reset" class="quick" style="all:unset;cursor:pointer;font-size:14px;border:1px solid currentColor;border-radius:999px;padding:8px 16px;align-self:flex-end">Reset</button>
     </form>
 
-    <section class="results" id="tab-compare" aria-live="polite">
+    <section class="results" id="tab-compare" role="tabpanel" aria-labelledby="t-compare" aria-live="polite">
       <div class="hero">
         <span class="eyebrow" id="hEyebrow">After 5 years</span>
         <div class="hero-big" id="bestVal">—</div>
@@ -599,7 +605,7 @@ details.assume.adv { margin-top: 20px; border-top-color: var(--blue); }
       </div>
       </details>
     </section>
-  <section class="results analyze" id="tab-analyze" aria-live="polite" hidden>
+  <section class="results analyze" id="tab-analyze" role="tabpanel" aria-labelledby="t-analyze" aria-live="polite" hidden>
       <div class="tm">
         <span class="eyebrow" id="aHead">In today's money</span>
         <h3 class="tm-h">How hard could each one fall?</h3>
@@ -618,7 +624,7 @@ details.assume.adv { margin-top: 20px; border-top-color: var(--blue); }
       </details>
       <div class="book-box"><div><b>Want to talk your numbers through?</b><p>A one-hour session with me, online. Where to start, in plain words.</p></div><a class="book-btn" href="/#book" data-book="calculator">Book a session</a></div>
     </section>
-  <section class="results goal" id="tab-goal" aria-live="polite" hidden>
+  <section class="results goal" id="tab-goal" role="tabpanel" aria-labelledby="t-goal" aria-live="polite" hidden>
       <div class="hero">
         <span class="eyebrow" id="gEyebrow">Your goal</span>
         <div class="hero-big" id="gMonthly">—</div>
@@ -646,7 +652,7 @@ details.assume.adv { margin-top: 20px; border-top-color: var(--blue); }
       </details>
       <div class="book-box"><div><b>Want to talk your numbers through?</b><p>A one-hour session with me, online. Where to start, in plain words.</p></div><a class="book-btn" href="/#book" data-book="calculator">Book a session</a></div>
     </section>
-  <section class="pf" id="tab-portfolio" aria-labelledby="pf-title" hidden>
+  <section class="pf" id="tab-portfolio" role="tabpanel" aria-labelledby="t-portfolio" hidden>
     <p class="eyebrow blue">Portfolio builder</p>
     <h2 id="pf-title">Mix your money.</h2>
     <p class="sub">Split your amounts across the six options. Move one slider and the others adjust, so the total always stays at 100%.</p>
